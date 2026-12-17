@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>HUD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="cinema"><i></i><i></i></div>
+
+    <div id="hud" hidden>
+        <!-- Top left: html/logo.png, hidden when the file is missing -->
+        <div id="logo" class="block" data-block="logo" hidden><img id="logo-img" src="logo.png" alt=""></div>
+
+        <!-- Top right -->
+        <div id="info" class="block" data-block="info">
+            <div class="row" id="r-top">
+                <span data-info="players"><svg><use href="#i-users"/></svg><b id="v-players"></b></span>
+                <span data-info="id"><em>ID</em><b id="v-id"></b></span>
+            </div>
+            <div class="row" id="r-server">
+                <span data-info="server"><b id="v-server"></b></span>
+                <span data-info="time"><svg><use href="#i-clock"/></svg><b id="v-time"></b></span>
+            </div>
+            <div class="row" data-info="job"><b id="v-job"></b><small id="v-grade"></small><svg><use href="#i-job"/></svg></div>
+            <div class="row money" data-info="cash"><div class="pops" id="p-cash"></div><b id="v-cash"></b><svg><use href="#i-cash"/></svg></div>
+            <div class="row money" data-info="bank"><div class="pops" id="p-bank"></div><b id="v-bank"></b><svg><use href="#i-bank"/></svg></div>
+            <div class="row" id="weapon" data-info="weapon" hidden><small id="v-weapon"></small><b id="v-clip"></b><small id="v-reserve"></small><svg><use href="#i-weapon"/></svg></div>
+        </div>
+
+        <!-- Bottom left -->
+        <div id="street" data-info="street">
+            <b id="v-direction"></b>
+            <div><span id="v-street"></span><small id="v-zone"></small></div>
+        </div>
+        <div id="stats" class="block" data-block="stats"></div>
+
+        <!-- Bottom right -->
+        <div id="car" class="block" data-block="car" hidden>
+            <svg class="dial" viewBox="0 0 120 120">
+                <defs>
+                    <mask id="ticks"><circle class="arc" cx="60" cy="60" r="52" pathLength="300" stroke="#fff" stroke-width="10" stroke-dasharray="2.6 2.4"/></mask>
+                </defs>
+                <circle class="face" cx="60" cy="60" r="56"/>
+                <g class="rpm">
+                    <circle class="arc track" cx="60" cy="60" r="52" pathLength="100"/>
+                    <circle class="arc value" id="c-rpm" cx="60" cy="60" r="52" pathLength="100"/>
+                </g>
+                <circle class="arc thin track" cx="60" cy="60" r="43" pathLength="100"/>
+                <circle class="arc thin fuel" id="c-fuel" cx="60" cy="60" r="43" pathLength="100"/>
+            </svg>
+            <div class="readout">
+                <span id="v-gear"></span>
+                <b id="v-speed"></b>
+                <small id="v-unit"></small>
+                <small id="v-altitude"></small>
+            </div>
+            <div class="meters">
+                <svg><use href="#i-gauge"/></svg><div><i id="m-rpm"></i></div>
+                <svg><use href="#i-fuel"/></svg><div><i id="m-fuel"></i></div>
+            </div>
+            <div class="lamps">
+                <span id="l-fuel"><svg><use href="#i-fuel"/></svg><b id="v-fuel"></b></span>
+                <span id="l-belt"><svg><use href="#i-belt"/></svg></span>
+                <span id="l-engine"><svg><use href="#i-engine"/></svg></span>
+                <span id="l-lights"><svg><use href="#i-lights"/></svg></span>
+                <span id="l-locked"><svg><use href="#i-lock"/></svg></span>
+                <span id="l-cruise"><svg><use href="#i-gauge"/></svg></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings" role="dialog" aria-labelledby="settings-title" hidden>
+        <header>
+            <svg><use href="#i-gear"/></svg>
+            <h1 id="settings-title">HUD</h1><small id="version"></small>
+            <nav id="tabs"></nav>
+            <button id="close" data-label="close"><svg><use href="#i-x"/></svg></button>
+        </header>
+        <div id="rows"></div>
+        <footer>
+            <button id="move" data-t="move"></button>
+            <button id="reset" data-t="reset"></button>
+            <button id="save" data-t="save"></button>
+        </footer>
+    </div>
+
+    <div id="mover" hidden>
+        <p data-t="drag_hint"></p>
+        <button id="move-reset" data-t="reset_positions"></button>
+        <button id="move-done" data-t="done"></button>
+    </div>
+
+    <svg id="icons" width="0" height="0">
+        <symbol id="i-voice" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></symbol>
+        <symbol id="i-health" viewBox="0 0 24 24"><path d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z"/></symbol>
+        <symbol id="i-armor" viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/></symbol>
+        <symbol id="i-hunger" viewBox="0 0 24 24"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 21V3c-3 1-4.5 4-4.5 8v3H19"/></symbol>
+        <symbol id="i-thirst" viewBox="0 0 24 24"><path d="M12 3s7 7 7 11.5a7 7 0 0 1-14 0C5 10 12 3 12 3z"/></symbol>
+        <symbol id="i-stress" viewBox="0 0 24 24"><path d="M2 12h4l3-8 6 16 3-8h4"/></symbol>
+        <symbol id="i-stamina" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+        <symbol id="i-oxygen" viewBox="0 0 24 24"><circle cx="9" cy="14" r="6"/><circle cx="18" cy="6" r="3"/><path d="M19 16h.01"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4.3a4 4 0 0 1 0 7.4M22 21v-1a6 6 0 0 0-4-5.6"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="i-job" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></symbol>
+        <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+        <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3 3 8v2h18V8zM6 10v8M12 10v8M18 10v8"/></symbol>
+        <symbol id="i-weapon" viewBox="0 0 24 24"><path d="M2 6h19v5h-9l-1.500 3.500H8.500L7 20H3l2-9H2zM18 6V4"/></symbol>
+        <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M2 21h14M4 11h10M14 13h2a2 2 0 0 1 2 2v2a1.5 1.5 0 0 0 3 0V9l-4-4"/></symbol>
+        <symbol id="i-belt" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M6 21v-5a6 6 0 0 1 12 0v5M17 10 7 20"/></symbol>
+        <symbol id="i-engine" viewBox="0 0 24 24"><path d="M7 9V7h8v2h2l2 3h2v5h-2l-2 2H9l-3-3H3v-5h2V9zM11 7V4M8 4h6"/></symbol>
+        <symbol id="i-lights" viewBox="0 0 24 24"><path d="M12 5c5 0 9 3 9 7s-4 7-9 7c-1.500-4-1.500-10 0-14zM3 7l5 1M2 12h5M3 17l5-1"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+        <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.500 18a9 9 0 1 1 15 0M12 14l4-5"/></symbol>
+        <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    </svg>
+
+    <script src="app.js"></script>
+</body>
+</html>
